@@ -1,0 +1,70 @@
+<div class="container mt-5">
+  <div class="card shadow-lg">
+    <div class="card-header bg-primary text-white text-center">
+      <h2>Register New Book</h2>
+    </div>
+    <div class="card-body">
+      <form (ngSubmit)="onSubmit()" #bookForm="ngForm">
+        <div class="mb-3">
+          <label for="name" class="form-label">Book Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            [(ngModel)]="book.name"
+            required
+            #name="ngModel"
+            class="form-control"
+            [class.is-invalid]="name.invalid && name.touched"
+          >
+          <div *ngIf="name.invalid && name.touched" class="invalid-feedback">
+            Book Name is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="author" class="form-label">Author</label>
+          <input
+            type="text"
+            id="author"
+            name="author"
+            [(ngModel)]="book.author"
+            required
+            #author="ngModel"
+            class="form-control"
+            [class.is-invalid]="author.invalid && author.touched"
+          >
+          <div *ngIf="author.invalid && author.touched" class="invalid-feedback">
+            Author is required.
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="price" class="form-label">Price</label>
+          <input
+            type="text"
+            id="price"
+            name="price"
+            [(ngModel)]="book.price"
+            required
+            pattern="^[0-9]+(\.[0-9]{1,2})?$"
+            #price="ngModel"
+            class="form-control"
+            [class.is-invalid]="price.invalid && price.touched"
+          >
+          <div *ngIf="price.invalid && price.touched" class="invalid-feedback">
+            Price is required and must be a valid number (e.g., 12.99).
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          [disabled]="!bookForm.form.valid"
+          class="btn btn-success w-100"
+        >
+          Register Book
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
